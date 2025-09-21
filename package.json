@@ -1,0 +1,17 @@
+{
+  "name": "ecom-backend",
+  "private": true,
+  "workspaces": ["packages/*", "packages/services/*", "packages/libs/*"],
+  "scripts": {
+    "dev:auth": "node --loader ts-node/esm packages/services/auth-service/src/index.ts",
+    "dev:product": "ts-node-dev --transpile-only --respawn packages/services/product-service/src/index.ts",
+    "dev:inventory": "ts-node-dev --transpile-only --respawn packages/services/inventory-service/src/index.ts",
+    "dev:cart": "ts-node-dev --transpile-only --respawn packages/services/cart-service/src/index.ts",
+    "build:auth": "tsc -p packages/services/auth-service/tsconfig.json",
+    "build:product": "tsc -p packages/services/product-service/tsconfig.json",
+    "build:inventory": "tsc -p packages/services/inventory-service/tsconfig.json",
+    "build:cart": "tsc -p packages/services/cart-service/tsconfig.json",
+    "up": "docker compose up -d",
+    "down": "docker compose down"
+  }
+}
